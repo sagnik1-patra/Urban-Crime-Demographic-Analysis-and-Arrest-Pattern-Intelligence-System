@@ -1,0 +1,132 @@
+{
+    "project": {
+        "name": "Urban Crime Demographic Analysis and Arrest Pattern Intelligence System",
+        "version": "1.0.0",
+        "dataset": "NCRB_CII-2019_Table_19B.2.csv",
+        "source": "National Crime Records Bureau",
+        "reference_year": 2019,
+        "task": "Regression and demographic clustering"
+    },
+    "dataset_information": {
+        "total_records": 19,
+        "number_of_input_features": 2,
+        "features": [
+            "Juvenile_Boys",
+            "Juvenile_Girls"
+        ],
+        "target": "Total   - Total Persons Arrested by age and Sex",
+        "grand_total_removed": true
+    },
+    "training": {
+        "random_state": 42,
+        "validation_method": "Leave-One-Out Cross-Validation",
+        "preprocessing": [
+            "Median Imputation",
+            "Standard Scaling"
+        ],
+        "models": [
+            "Linear Regression",
+            "Ridge Regression",
+            "Random Forest",
+            "Decision Tree",
+            "Gradient Boosting",
+            "Support Vector Regression",
+            "Artificial Neural Network"
+        ],
+        "best_overall_model": "Ridge Regression",
+        "best_ml_model": "Ridge Regression"
+    },
+    "ann": {
+        "input_dimension": 2,
+        "hidden_layers": [
+            16,
+            8
+        ],
+        "activation": "relu",
+        "output_activation": "linear",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "mean_squared_error",
+        "epochs": 150,
+        "batch_size": 4,
+        "dropout": 0.1
+    },
+    "clustering": {
+        "algorithm": "KMeans",
+        "number_of_clusters": 2,
+        "silhouette_score": 0.4869420814257745,
+        "features": [
+            "Age_18_29_Total",
+            "Age_30_44_Total",
+            "Age_45_59_Total",
+            "Age_60_Plus_Total",
+            "Female_Ratio",
+            "Juvenile_Ratio"
+        ]
+    },
+    "performance": [
+        {
+            "Model": "Ridge Regression",
+            "R2": 0.5420653428317492,
+            "MAE": 11678.124550896102,
+            "MSE": 254148086.963169,
+            "RMSE": 15942.022674779038
+        },
+        {
+            "Model": "Linear Regression",
+            "R2": 0.47685801463713495,
+            "MAE": 11751.601136631201,
+            "MSE": 290337349.901073,
+            "RMSE": 17039.288421206824
+        },
+        {
+            "Model": "Random Forest",
+            "R2": 0.4606178741023086,
+            "MAE": 11222.316447263995,
+            "MSE": 299350427.606224,
+            "RMSE": 17301.746374462433
+        },
+        {
+            "Model": "Gradient Boosting",
+            "R2": 0.33401006108010345,
+            "MAE": 12984.7883997131,
+            "MSE": 369616202.3636077,
+            "RMSE": 19225.405128725055
+        },
+        {
+            "Model": "Decision Tree",
+            "R2": 0.27355954484774236,
+            "MAE": 14237.516791979948,
+            "MSE": 403165493.32881606,
+            "RMSE": 20078.98138175381
+        },
+        {
+            "Model": "Support Vector Regression",
+            "R2": 0.04179532938180586,
+            "MAE": 13431.059701320359,
+            "MSE": 531791774.5354512,
+            "RMSE": 23060.610888167103
+        },
+        {
+            "Model": "Artificial Neural Network",
+            "R2": -0.9167176745618901,
+            "MAE": 16048.297800164473,
+            "MSE": 1063754670.2638426,
+            "RMSE": 32615.252110996207
+        }
+    ],
+    "output_files": {
+        "deep_learning_model": "model.h5",
+        "machine_learning_model": "model.pkl",
+        "yaml_configuration": "config.yaml",
+        "json_configuration": "config.json"
+    },
+    "limitations": [
+        "Only 19 metropolitan cities are available.",
+        "Dataset contains a single reference year.",
+        "Juvenile counts partially overlap with total arrests.",
+        "Predictions are exploratory estimates, not future forecasts.",
+        "Arrest counts do not represent individual criminal propensity.",
+        "Population and policing differences are not controlled."
+    ]
+}

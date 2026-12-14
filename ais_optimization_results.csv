@@ -1,0 +1,7 @@
+Model,Best_Inner_CV_RMSE,Parameters
+Random Forest,16841.07995679852,"{""n_estimators"": 75, ""max_depth"": 6, ""min_samples_split"": 3, ""min_samples_leaf"": 1}"
+Decision Tree,19517.079628685642,"{""max_depth"": 5, ""min_samples_split"": 4, ""min_samples_leaf"": 1}"
+Gradient Boosting,16000.374033464637,"{""n_estimators"": 112, ""learning_rate"": 0.17011544893179123, ""max_depth"": 3, ""subsample"": 0.7665234248750881}"
+Support Vector Regression,18412.778361702687,"{""C"": 77454.31026661338, ""epsilon"": 22.050497116954705, ""gamma"": 0.6179076954343247}"
+Ridge Regression,11495.096700623952,"{""alpha"": 4.857695467363781}"
+Artificial Neural Network,9900.768740341693,"{""units_1"": 10, ""units_2"": 8, ""learning_rate"": 0.0013170942635107857, ""alpha"": 0.025374965369839044}"

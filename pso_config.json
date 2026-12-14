@@ -1,0 +1,152 @@
+{
+    "project": {
+        "name": "Urban Crime Demographic Analysis and Arrest Pattern Intelligence System",
+        "version": "3.0.0",
+        "optimization": "Particle Swarm Optimization",
+        "dataset": "NCRB_CII-2019_Table_19B.2.csv",
+        "reference_year": 2019
+    },
+    "dataset_information": {
+        "records": 19,
+        "features": [
+            "Juvenile_Boys",
+            "Juvenile_Girls"
+        ],
+        "target": "Total   - Total Persons Arrested by age and Sex"
+    },
+    "pso_configuration": {
+        "particles": 10,
+        "iterations": 10,
+        "inertia_max": 0.9,
+        "inertia_min": 0.4,
+        "cognitive_coefficient": 1.5,
+        "social_coefficient": 1.5,
+        "velocity_limit": 0.25,
+        "fitness_function": "Root Mean Squared Error",
+        "objective": "Minimize RMSE",
+        "outer_validation": "Leave-One-Out Cross-Validation",
+        "inner_validation": "3-Fold Cross-Validation"
+    },
+    "optimized_parameters": {
+        "Random Forest": {
+            "n_estimators": 130,
+            "max_depth": 2,
+            "min_samples_split": 3,
+            "min_samples_leaf": 1
+        },
+        "Decision Tree": {
+            "max_depth": 5,
+            "min_samples_split": 4,
+            "min_samples_leaf": 1
+        },
+        "Gradient Boosting": {
+            "n_estimators": 137,
+            "learning_rate": 0.14752495437920024,
+            "max_depth": 4,
+            "subsample": 0.7673842108137012
+        },
+        "Support Vector Regression": {
+            "C": 100000.0000000002,
+            "epsilon": 267.3673445946537,
+            "gamma": 0.48844517878506216
+        },
+        "Ridge Regression": {
+            "alpha": 4.771913194584016
+        },
+        "Artificial Neural Network": {
+            "units_1": 25,
+            "units_2": 7,
+            "learning_rate": 0.009296803156482337,
+            "alpha": 0.05006399610869615
+        }
+    },
+    "best_overall_model": "Random Forest",
+    "best_ml_model": "Random Forest",
+    "ann_configuration": {
+        "epochs": 150,
+        "batch_size": 4,
+        "hyperparameter_search": "PSO with sklearn MLP surrogate",
+        "final_model": "TensorFlow Keras ANN"
+    },
+    "clustering": {
+        "algorithm": "KMeans",
+        "number_of_clusters": 2,
+        "silhouette_score": 0.4869420814257745
+    },
+    "performance": [
+        {
+            "Model": "Random Forest",
+            "Optimization": "PSO",
+            "R2": 0.564090587129325,
+            "MAE": 11020.460916980019,
+            "MSE": 241924348.01809794,
+            "RMSE": 15553.91744925046,
+            "Rank": 1,
+            "R2_Percentage": 56.409058712932506
+        },
+        {
+            "Model": "Ridge Regression",
+            "Optimization": "PSO",
+            "R2": 0.4030574077198802,
+            "MAE": 13441.581344496366,
+            "MSE": 331295776.5480647,
+            "RMSE": 18201.532258248608,
+            "Rank": 2,
+            "R2_Percentage": 40.30574077198802
+        },
+        {
+            "Model": "Gradient Boosting",
+            "Optimization": "PSO",
+            "R2": 0.3595294280932302,
+            "MAE": 12839.983897238442,
+            "MSE": 355453268.40485686,
+            "RMSE": 18853.46833887221,
+            "Rank": 3,
+            "R2_Percentage": 35.95294280932302
+        },
+        {
+            "Model": "Support Vector Regression",
+            "Optimization": "PSO",
+            "R2": -0.004278501345680752,
+            "MAE": 15699.410525074367,
+            "MSE": 557362182.3549086,
+            "RMSE": 23608.519274933544,
+            "Rank": 4,
+            "R2_Percentage": -0.4278501345680752
+        },
+        {
+            "Model": "Decision Tree",
+            "Optimization": "PSO",
+            "R2": -0.04237193075448298,
+            "MAE": 14709.852130325815,
+            "MSE": 578503565.8657805,
+            "RMSE": 24052.10106967332,
+            "Rank": 5,
+            "R2_Percentage": -4.237193075448298
+        },
+        {
+            "Model": "Artificial Neural Network",
+            "Optimization": "PSO",
+            "R2": -1.4459257752454389,
+            "MAE": 17030.558156866777,
+            "MSE": 1357458639.3537385,
+            "RMSE": 36843.7055594811,
+            "Rank": 6,
+            "R2_Percentage": -144.59257752454388
+        }
+    ],
+    "output_files": {
+        "h5": "pso_model.h5",
+        "pkl": "pso_model.pkl",
+        "yaml": "pso_config.yaml",
+        "json": "pso_config.json"
+    },
+    "limitations": [
+        "Small single-year dataset.",
+        "Juvenile counts partially overlap with total arrests.",
+        "Cross-sectional estimation rather than future forecasting.",
+        "ANN hyperparameters optimized using an MLP surrogate.",
+        "Clustering is descriptive and not optimized by PSO.",
+        "Arrest counts do not establish individual criminal propensity."
+    ]
+}
